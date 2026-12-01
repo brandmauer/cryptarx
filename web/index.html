@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
 <link href="site.css" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0b;--bg2:#101210;--ink:#e3e6e3;--dim:#8b938b;--gold:#5aa63f;--gold2:#8cc872;--ind:#2a6a1f;--ind2:#3d7a2f;--s1:#141714;--s2:#1b251b;--s3:#1e211e;--ln:rgba(227,230,227,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#0b0b0b;--bg2:#101210;--ink:#e3e6e3;--dim:#8b938b;--gold:#3e782c;--gold2:#3e782c;--ind:#2a5a1f;--ind2:#3e782c;--s1:#141714;--s2:#17231a;--s3:#1e211e;--ln:rgba(227,230,227,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0b0b}}
 :root[data-theme=dark]{--bg:#0b0b0b}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -37,18 +37,18 @@ body{background:var(--bg);color:var(--ink);font:400 17px/1.65 Manrope,system-ui,
 h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.02;letter-spacing:-.01em}
 a{color:inherit}
 #bar{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0;transform:scaleX(0);background:linear-gradient(90deg,var(--ind),var(--gold));z-index:50}
-#glow{position:fixed;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,166,63,.13),transparent);pointer-events:none;z-index:1;left:-999px;top:0}
+#glow{position:fixed;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(62,120,44,.13),transparent);pointer-events:none;z-index:1;left:-999px;top:0}
 nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:calc(20px + env(safe-area-inset-top,0px)) 5vw 20px;z-index:40;background:linear-gradient(var(--bg),transparent)}
-nav b{display:flex;align-items:center;gap:10px;white-space:nowrap;font:800 24px Manrope,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-.btn{display:inline-block;padding:14px 30px;border-radius:99px;background:linear-gradient(120deg,var(--gold2),var(--gold));color:#07140a;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 10px 40px rgba(90,166,63,.25);transition:transform .3s,box-shadow .3s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 16px 50px rgba(90,166,63,.4)}
+nav b{display:flex;align-items:center;gap:10px;white-space:nowrap;font:600 24px Manrope,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.btn{display:inline-block;padding:14px 30px;border-radius:99px;background:linear-gradient(120deg,#4a8a37,#3e782c);color:#fff;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 10px 40px rgba(62,120,44,.25);transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 50px rgba(62,120,44,.4)}
 .btn.o{background:none;color:var(--ink);border:1px solid var(--ln);box-shadow:none;padding:10px 22px}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 section{position:relative}
 .wrap{max-width:1180px;margin:auto;padding:0 5vw}
 /* hero */
 .hero{min-height:auto;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:4vw;padding:110px 5vw 30px;max-width:1300px;margin:auto;overflow:visible}
-.hero h1{font-size:clamp(50px,7.4vw,112px)}
+.hero h1{font-size:clamp(40px,5.2vw,78px)}
 .hero h1 i{display:block;color:var(--gold2)}
 .hero p.l{max-width:30em;margin:22px 0 28px;color:var(--dim);font-size:19px}
 .hero .in{opacity:0;transform:translateY(30px);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}
@@ -59,7 +59,7 @@ section{position:relative}
 .chip{position:absolute;padding:11px 18px;border-radius:16px;background:rgba(20,23,20,.72);backdrop-filter:blur(14px);border:1px solid var(--ln);font-weight:600;font-size:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);z-index:3;white-space:nowrap}
 .chip b{color:var(--gold2);font-weight:800}
 /* phone */
-.phone{position:relative;width:300px;border-radius:44px;padding:9px;background:linear-gradient(150deg,#363b36,#0b0d0b 40%,#262a26);box-shadow:0 60px 120px rgba(0,0,0,.7),0 0 0 1px #4a524a inset,0 0 90px rgba(90,166,63,.2);flex:none}
+.phone{position:relative;width:300px;border-radius:44px;padding:9px;background:linear-gradient(150deg,#363b36,#0b0d0b 40%,#262a26);box-shadow:0 60px 120px rgba(0,0,0,.7),0 0 0 1px #4a524a inset,0 0 90px rgba(62,120,44,.2);flex:none}
 .scr{position:relative;width:100%;aspect-ratio:1080/2340;border-radius:36px;overflow:hidden;background:#050605;color:#e3e6e3;font-size:11px;line-height:1.35}
 .scr:before{content:"";position:absolute;top:8px;left:50%;width:70px;height:18px;margin-left:-35px;border-radius:12px;background:#000;z-index:9}
 /* manifesto */
@@ -82,9 +82,9 @@ section{position:relative}
 .abx p.l{color:var(--dim);max-width:38em;margin:0 auto 34px}
 .wf{display:flex;align-items:center;gap:3px;height:190px;max-width:1080px;margin:auto;position:relative}
 .wf i{flex:1;border-radius:3px;background:rgba(227,230,227,.16);transition:background .3s}.wf i.in{background:linear-gradient(var(--gold2),var(--gold))}
-.wf .ph2{position:absolute;top:-8px;bottom:-8px;width:2px;background:#fff;box-shadow:0 0 18px 3px rgba(140,200,114,.8)}
+.wf .ph2{position:absolute;top:-8px;bottom:-8px;width:2px;background:#fff;box-shadow:0 0 18px 3px rgba(62,120,44,.8)}
 .wf .mk{position:absolute;top:-38px;font:600 24px 'Cormorant Garamond',serif;color:var(--gold2)}
-.wf .mk:after{content:"";position:absolute;left:50%;top:30px;height:230px;border-left:1px dashed rgba(90,166,63,.5)}
+.wf .mk:after{content:"";position:absolute;left:50%;top:30px;height:230px;border-left:1px dashed rgba(62,120,44,.5)}
 .cnt{margin-top:40px;font:500 22px 'Cormorant Garamond',serif;color:var(--dim)}.cnt b{color:var(--gold2);font-size:34px;font-weight:600}
 /* facts */
 .facts{display:grid;grid-template-columns:repeat(4,1fr);max-width:1180px;margin:auto;padding:5vh 5vw;gap:24px}
@@ -107,14 +107,14 @@ footer{padding:30px 5vw 40px;color:#6b736b;font-size:13px;text-align:center;bord
 .nr{display:flex;align-items:center;gap:10px}
 .nr .btn.o{display:inline-flex;align-items:center;white-space:nowrap}
 .sb{width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:rgba(20,23,20,.5);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .3s,background .3s}
-.sb:hover{border-color:var(--gold);background:rgba(90,166,63,.12)}
+.sb:hover{border-color:var(--gold);background:rgba(62,120,44,.12)}
 .sb svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sb .x{display:none}.sb.mut .w{display:none}.sb.mut .x{display:block}.sb.mut{color:var(--dim)}
 .hb{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 
 .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.2s ease-in-out}.scr img.on{opacity:1}
 .hl{position:absolute;inset:9px;z-index:10;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}.hl.on{opacity:1;visibility:visible}
 .hs{position:absolute;pointer-events:auto;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border:0;border-radius:50%;background:transparent;cursor:help;outline:0}
-.hs:before{content:"";position:absolute;inset:-4px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(140,200,114,.30) 0,rgba(140,200,114,.20) 50%,rgba(140,200,114,.08) 78%,rgba(140,200,114,0) 100%);opacity:0;transform:scale(.55);will-change:transform,opacity}
+.hs:before{content:"";position:absolute;inset:-4px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(62,120,44,.30) 0,rgba(62,120,44,.20) 50%,rgba(62,120,44,.08) 78%,rgba(62,120,44,0) 100%);opacity:0;transform:scale(.55);will-change:transform,opacity}
 .hs:hover:before,.hs:focus-visible:before,.hs.pu:before{animation:pl 4s ease-in-out both}
 @keyframes pl{0%{opacity:0;transform:scale(.8)}35%{opacity:.85;transform:scale(1.05)}70%{opacity:.4;transform:scale(1.4)}100%{opacity:0;transform:scale(1.75)}}
 #tip{position:fixed;z-index:60;max-width:240px;padding:11px 14px;border-radius:14px;background:rgba(20,23,20,.94);backdrop-filter:blur(14px);border:1px solid var(--ln);box-shadow:0 20px 50px rgba(0,0,0,.6);font-size:13px;line-height:1.45;color:var(--dim);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .6s,transform .6s;left:0;top:0}
@@ -124,7 +124,7 @@ footer{padding:30px 5vw 40px;color:#6b736b;font-size:13px;text-align:center;bord
 .gs figure{flex:none;scroll-snap-align:center;width:240px}.gs .phone{width:240px;border-radius:38px;padding:8px}.gs .scr{border-radius:31px}.gs .hl{inset:8px}.gs figcaption{margin-top:14px;color:var(--dim);font-size:14px}
 .cta .soon{max-width:36em;margin:0 auto 30px}.cta .soon b{color:var(--gold2)}.cta .meta{margin:26px 0 0;font-size:14px}
 .btn svg{width:18px;height:18px;vertical-align:-3px;margin-right:9px}
-.btn.gp{opacity:.6;cursor:default}.btn.gp em{font:800 11px Manrope;font-style:normal;margin-left:10px;padding:3px 8px;border-radius:99px;background:rgba(90,166,63,.22);color:var(--gold2)}
+.btn.gp{opacity:.6;cursor:default}.btn.gp em{font:800 11px Manrope;font-style:normal;margin-left:10px;padding:3px 8px;border-radius:99px;background:rgba(62,120,44,.22);color:var(--gold2)}
 .sup,.ct{max-width:1180px;margin:auto;padding:6vh 5vw 3vh;text-align:center}
 .sup h2,.ct h2{font-size:clamp(40px,5.4vw,78px);margin-bottom:14px}.sup p.l,.ct p.l{color:var(--dim);max-width:38em;margin:0 auto 34px}
 .ways,.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
@@ -151,25 +151,39 @@ footer a{color:var(--dim)}
 @media(max-width:480px){.hb{flex-direction:column;width:100%}.hb .btn,.hb .btn.o{width:100%;max-width:330px}.nr .btn,.nr .btn.o{height:38px;width:auto;min-width:0;padding:0 14px;font-size:13px}}
 @media(min-width:861px){.hero .hb .btn,.hero .hb .btn.o{width:262px}}
 .way .btn,.way .btn.o{box-sizing:border-box;height:54px;padding:0 24px;font-size:15px}
-.tt{max-width:560px;margin:44px auto 0;text-align:center}.tc{font:500 clamp(64px,12vw,128px)/1 'Cormorant Garamond',serif;color:var(--gold2);letter-spacing:.06em;font-variant-numeric:tabular-nums;text-shadow:0 0 60px rgba(90,166,63,.35)}.tb{height:4px;margin-top:28px;border-radius:99px;background:rgba(227,230,227,.12);overflow:hidden}.tb i{display:block;height:100%;transform-origin:0 50%;background:linear-gradient(90deg,var(--ind2),var(--gold))}
+.tt{max-width:560px;margin:44px auto 0;text-align:center}.tc{font:500 clamp(64px,12vw,128px)/1 'Cormorant Garamond',serif;color:var(--gold2);letter-spacing:.06em;font-variant-numeric:tabular-nums;text-shadow:0 0 60px rgba(62,120,44,.35)}.tb{height:4px;margin-top:28px;border-radius:99px;background:rgba(227,230,227,.12);overflow:hidden}.tb i{display:block;height:100%;transform-origin:0 50%;background:linear-gradient(90deg,var(--ind2),var(--gold))}
 @media(max-width:600px){nav .nsec{display:none!important}}
 </style>
 <style>nav b img{border-radius:7px}.step li,.step p{max-width:34em}.facts span{max-width:16em;display:block}.gs figure{width:240px}</style><style>
 .gs{flex-wrap:wrap;overflow:visible;justify-content:center;gap:34px 22px;max-width:1500px;margin:auto}
-.dev{max-width:1180px;margin:auto;padding:8vh 5vw 4vh}
+.dev{max-width:1320px;margin:auto;padding:8vh 5vw 4vh}
 .dev h2,.fmts h2{font-size:clamp(38px,5vw,66px);margin-bottom:12px;text-align:center}
 .dev p.l,.fmts p.l{color:var(--dim);text-align:center;max-width:36em;margin:0 auto 4vh}
-.dg{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#devices .dg{grid-template-columns:repeat(4,1fr)}
 #honest .dg h3{font-size:26px}
-.dg div{background:var(--s1);border:1px solid var(--ln);border-radius:22px;padding:26px 22px}
+.dg div{background:var(--s1);border:1px solid var(--ln);border-radius:22px;padding:30px 28px}
 .dg h3{font-size:30px;margin-bottom:10px;color:var(--gold2)}
-.dg p{color:var(--dim);font-size:15px}
+.dg p{color:var(--dim);font-size:16px}
 .fmts{max-width:1180px;margin:auto;padding:5vh 5vw 4vh}
 .fr{display:grid;grid-template-columns:280px 1fr;gap:28px;padding:18px 0;border-top:1px solid var(--ln)}
 .fr h3{font-size:28px}
 .fr p{color:var(--dim);font-size:15px;line-height:1.7;word-spacing:.12em}
-@media(max-width:900px){.dg{grid-template-columns:1fr 1fr}.fr{grid-template-columns:1fr;gap:8px}}
-@media(max-width:520px){.dg{grid-template-columns:1fr}}
+@media(max-width:900px){.dg{grid-template-columns:1fr 1fr}#devices .dg{grid-template-columns:1fr 1fr}.fr{grid-template-columns:1fr;gap:8px}}
+@media(max-width:520px){.dg,#devices .dg{grid-template-columns:1fr}}
+</style>
+<style>
+.cmp{max-width:1180px;margin:auto;padding:8vh 5vw 4vh}
+.cmp h2{font-size:clamp(38px,5vw,66px);margin-bottom:12px;text-align:center}
+.cmp p.l{color:var(--dim);text-align:center;max-width:40em;margin:0 auto 4vh}
+.cmg{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cmg div{background:var(--s1);border:1px solid var(--ln);border-radius:22px;padding:28px 26px}
+.cmg h3{font-size:32px;margin-bottom:10px;color:var(--gold2)}
+.cmg p{color:var(--dim);font-size:15.5px}
+.cmn{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4vh}
+.cmn span{padding:9px 18px;border-radius:99px;border:1px solid var(--ln);background:var(--s1);font-weight:600;font-size:14.5px}
+.cmn+p{text-align:center;color:var(--dim);font-size:13.5px;margin-top:16px}
+@media(max-width:700px){.cmg{grid-template-columns:1fr}}
 </style>
 </head><body>
 <div id="bar"></div><div id="glow"></div><div id="tip" role="tooltip"></div>
@@ -179,13 +193,13 @@ footer a{color:var(--dim)}
 
 <header class="hero">
 <div>
-<h1 class="in">Все ваши пароли<i>под одним ключом.</i></h1>
+<h1 class="in">Единый защищенный доступ<i>ко всем паролям</i></h1>
 <p class="l in">Менеджер паролей и 2FA-кодов для Android, у которого нет доступа в интернет. Открытый исходный код, шифрование Argon2id и AES-256-GCM, автозаполнение, TOTP и биометрия.</p>
 <div class="in hb"><a class="btn" href="#dl">Скачать для Android</a><a class="btn o" href="#security">Безопасность</a></div>
 </div>
 <div class="stage">
-<div class="orb" data-p="-.12" style="width:380px;height:380px;background:#2a6a1f;opacity:.42;left:2%;top:8%"></div>
-<div class="orb" data-p=".1" style="width:280px;height:280px;background:#5aa63f;opacity:.24;right:0;bottom:6%"></div>
+<div class="orb" data-p="-.12" style="width:380px;height:380px;background:#3e782c;opacity:.42;left:2%;top:8%"></div>
+<div class="orb" data-p=".1" style="width:280px;height:280px;background:#3e782c;opacity:.3;right:0;bottom:6%"></div>
 <div class="phone ph" id="hp" data-p="-.06"></div>
 </div></header>
 
@@ -253,6 +267,14 @@ footer a{color:var(--dim)}
 <div class="tt"><div class="tc" id="tc">000 000</div><div class="tb"><i id="tbar"></i></div></div>
 <div class="cnt">Новый код через <b id="tsec">30</b> с</div></section>
 
+<section class="cmp" id="compare"><h2>Легче и современнее аналогов</h2>
+<p class="l">Cryptarx умеет то же, что большие менеджеры паролей: записи, TOTP-коды, автозаполнение, биометрию, импорт из KeePass. Но занимает заметно меньше места и выглядит как приложение сегодняшнего дня.</p>
+<div class="cmg">
+<div><h3>Меньше по размеру</h3><p>Один компактный файл без облачных библиотек, аналитики и рекламных модулей. Установочные файлы большинства аналогов тяжелее — им нужны серверная синхронизация, аккаунты и десятки сторонних компонентов.</p></div>
+<div><h3>Современный и стильный интерфейс</h3><p>Чистый тёмный дизайн, цветные значки записей, коды 2FA с кольцом отсчёта и ничего лишнего на экране. Без перегруженных меню и устаревшего оформления, которое встречается у многих аналогов.</p></div></div>
+<div class="cmn"><span>KeePassDX</span><span>Keepass2Android</span><span>Bitwarden</span><span>Proton Pass</span><span>1Password</span><span>LastPass</span><span>Dashlane</span><span>NordPass</span></div>
+<p>Приложения, которые Cryptarx превосходит компактностью при сопоставимых возможностях.</p></section>
+
 <section class="facts">
 <div><b data-n="256">0</b><span>бит — длина ключа AES-256-GCM, которым шифруется база</span></div>
 <div><b data-n="64">0</b><span>МиБ памяти на каждый подбор ключа в Argon2id</span></div>
@@ -283,7 +305,7 @@ footer a{color:var(--dim)}
 <div><h3>Защита экрана</h3><p>Скриншоты и превью в «Недавних» можно запретить одним переключателем.</p></div>
 <div><h3>Сканер QR</h3><p>Камера читает только QR-коды TOTP; можно выбрать картинку из галереи или ввести секрет вручную.</p></div></section>
 
-<section class="cta" id="dl"><div class="orb" data-p="-.1" style="width:520px;height:520px;background:#2a6a1f;opacity:.3;left:50%;top:10%;margin-left:-260px"></div>
+<section class="cta" id="dl"><div class="orb" data-p="-.1" style="width:520px;height:520px;background:#3e782c;opacity:.28;left:50%;top:10%;margin-left:-260px"></div>
 <h2 style="position:relative">Ваша цифровая безопасность — под вашим контролем</h2>
 <p class="soon" style="position:relative">Приложение можно скачать файлом прямо с сайта. Если вас смущают предупреждения Google Play защиты — перед установкой проверьте файл на <a href="https://www.virustotal.com/">Virustotal.com</a></p>
 <div class="hb" style="position:relative;justify-content:center">
@@ -330,6 +352,8 @@ settings:'Настройки: автозаполнение, биометрия, 
 unlock:'Вход: выбор базы, мастер-пароль или биометрия.',
 locked:'Заблокированное хранилище: откройте паролем или биометрией.',
 about:'О приложении: данные никуда не передаются.'};
+SC.lmain=['Список записей, светлая тема',SC.main[1]];SC.lsettings=['Настройки, светлая тема',SC.settings[1]];SC.ltotp=['Коды TOTP, светлая тема',SC.totp[1]];
+PD.lmain=PD.main;PD.lsettings=PD.settings;PD.ltotp=PD.totp;
 function phone(el,keys){el.innerHTML=`<div class="scr">${keys.map((k,i)=>`<img src="img/sc.${k}.jpg" alt="${SC[k][0]}" data-k="${k}" ${i?'loading="lazy"':''} class="${i?'':'on'}">`).join('')}</div>`+keys.map((k,i)=>`<div class="hl ${i?'':'on'}" data-k="${k}">${SC[k][1].map(h=>`<button type="button" class="hs" style="left:${h[0]}%;top:${h[1]}%" data-h="${h[2]}" data-t="${h[3]}" aria-label="${h[2]}: ${h[3]}"></button>`).join('')}</div>`).join('')}
 function show(el,k){el.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k==k))}
 const HK=['main','edit','totp','settings','unlock','locked'];phone($('#hp'),HK);
@@ -348,7 +372,7 @@ let sx=null;hp.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passi
 hp.addEventListener('touchend',e=>{if(sx!=null){const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(i+(dx<0?1:-1))}sx=null;th=true;clearTimeout(ht);ht=setTimeout(()=>th=false,3500)},{passive:true});
 setTimeout(play,0)})();
 phone($('#sp'),['main','edit','totp','unlock','settings','about']);
-$('#gs').innerHTML=[['main','Список записей'],['edit','Запись'],['totp','Коды TOTP'],['settings','Настройки'],['unlock','Вход'],['locked','Блокировка'],['about','О приложении']].map(a=>`<figure><div class="phone" data-g="${a[0]}"></div><figcaption>${a[1]}</figcaption></figure>`).join('');
+$('#gs').innerHTML=[['main','Список записей'],['edit','Запись'],['totp','Коды TOTP'],['settings','Настройки'],['unlock','Вход'],['locked','Блокировка'],['about','О приложении'],['lmain','Список, светлая тема'],['ltotp','Коды TOTP, светлая тема'],['lsettings','Настройки, светлая тема']].map(a=>`<figure><div class="phone" data-g="${a[0]}"></div><figcaption>${a[1]}</figcaption></figure>`).join('');
 $$('[data-g]').forEach(e=>phone(e,[e.dataset.g]));
 /* tooltips */
 const tip=$('#tip'),hov=matchMedia('(hover:none)').matches;let cur=null;
