@@ -9,6 +9,7 @@ Argon2id + AES-256-GCM, автозаполнение, коды TOTP, биоме�
 
 <table>
 <tr><td align="center" valign="top"><img src="screenshots/sc.main.jpg" width="230"><br><sub>Записи</sub></td><td align="center" valign="top"><img src="screenshots/sc.edit.jpg" width="230"><br><sub>Запись</sub></td><td align="center" valign="top"><img src="screenshots/sc.totp.jpg" width="230"><br><sub>Коды TOTP</sub></td></tr>
+<tr><td align="center" valign="top"><img src="screenshots/sc.lmain.jpg" width="230"><br><sub>Записи, светлая тема</sub></td><td align="center" valign="top"><img src="screenshots/sc.ltotp.jpg" width="230"><br><sub>Коды TOTP, светлая тема</sub></td><td align="center" valign="top"><img src="screenshots/sc.lsettings.jpg" width="230"><br><sub>Настройки, светлая тема</sub></td></tr>
 </table>
 
 </div>

@@ -9,6 +9,7 @@ Argon2id + AES-256-GCM, autofill, TOTP codes, biometrics, KeePass import.
 
 <table>
 <tr><td align="center" valign="top"><img src="screenshots/sc.main.jpg" width="230"><br><sub>Entries</sub></td><td align="center" valign="top"><img src="screenshots/sc.edit.jpg" width="230"><br><sub>Entry</sub></td><td align="center" valign="top"><img src="screenshots/sc.totp.jpg" width="230"><br><sub>TOTP codes</sub></td></tr>
+<tr><td align="center" valign="top"><img src="screenshots/sc.lmain.jpg" width="230"><br><sub>Entries, light theme</sub></td><td align="center" valign="top"><img src="screenshots/sc.ltotp.jpg" width="230"><br><sub>TOTP codes, light theme</sub></td><td align="center" valign="top"><img src="screenshots/sc.lsettings.jpg" width="230"><br><sub>Settings, light theme</sub></td></tr>
 </table>
 
 </div>
