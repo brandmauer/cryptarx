@@ -100,12 +100,6 @@ Cryptarx — менеджер паролей, которому не нужно �
 
 Добавить код TOTP: экран TOTP -> кнопка сканера -> QR-код, картинка или ручной ввод.
 
-## Скриншоты
-
-<table>
-<tr><td align="center" valign="top"><img src="screenshots/sc.settings.jpg" width="230"><br><sub>Настройки</sub></td><td align="center" valign="top"><img src="screenshots/sc.unlock.jpg" width="230"><br><sub>Вход</sub></td><td align="center" valign="top"><img src="screenshots/sc.about.jpg" width="230"><br><sub>О приложении</sub></td></tr>
-</table>
-
 ## Разрешения
 
 Камера (сканер QR, по желанию), биометрия (разблокировка, по желанию), список установленных приложений (чтобы подписать приложение при сохранении записи автозаполнения). **Разрешения на интернет нет.**
