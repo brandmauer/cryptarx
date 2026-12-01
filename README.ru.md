@@ -103,7 +103,7 @@ Cryptarx — менеджер паролей, которому не нужно �
 ## Скриншоты
 
 <table>
-<tr><td align="center" valign="top"><img src="screenshots/sc.settings.jpg" width="170"><br><sub>Настройки</sub></td><td align="center" valign="top"><img src="screenshots/sc.unlock.jpg" width="170"><br><sub>Вход</sub></td><td align="center" valign="top"><img src="screenshots/sc.locked.jpg" width="170"><br><sub>Блокировка</sub></td><td align="center" valign="top"><img src="screenshots/sc.about.jpg" width="170"><br><sub>О приложении</sub></td></tr>
+<tr><td align="center" valign="top"><img src="screenshots/sc.settings.jpg" width="230"><br><sub>Настройки</sub></td><td align="center" valign="top"><img src="screenshots/sc.unlock.jpg" width="230"><br><sub>Вход</sub></td><td align="center" valign="top"><img src="screenshots/sc.about.jpg" width="230"><br><sub>О приложении</sub></td></tr>
 </table>
 
 ## Разрешения

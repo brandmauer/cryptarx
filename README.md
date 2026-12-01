@@ -103,7 +103,7 @@ Add a TOTP code: open the TOTP screen -> scan button -> QR code, image or manual
 ## Screenshots
 
 <table>
-<tr><td align="center" valign="top"><img src="screenshots/sc.settings.jpg" width="170"><br><sub>Settings</sub></td><td align="center" valign="top"><img src="screenshots/sc.unlock.jpg" width="170"><br><sub>Unlock</sub></td><td align="center" valign="top"><img src="screenshots/sc.locked.jpg" width="170"><br><sub>Locked</sub></td><td align="center" valign="top"><img src="screenshots/sc.about.jpg" width="170"><br><sub>About</sub></td></tr>
+<tr><td align="center" valign="top"><img src="screenshots/sc.settings.jpg" width="230"><br><sub>Settings</sub></td><td align="center" valign="top"><img src="screenshots/sc.unlock.jpg" width="230"><br><sub>Unlock</sub></td><td align="center" valign="top"><img src="screenshots/sc.about.jpg" width="230"><br><sub>About</sub></td></tr>
 </table>
 
 ## Permissions
