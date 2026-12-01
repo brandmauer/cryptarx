@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cryptarx — менеджер паролей без интернета и с открытым кодом</title>
+<meta name="description" content="Cryptarx — менеджер паролей и 2FA-кодов для Android без доступа в интернет и с открытым исходным кодом. Шифрование Argon2id и AES-256-GCM, автозаполнение, TOTP, биометрия, импорт из KeePass.">
+<link rel="canonical" href="https://brandmauer.github.io/cryptarx/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cryptarx">
+<meta property="og:url" content="https://brandmauer.github.io/cryptarx/">
+<meta property="og:title" content="Cryptarx — офлайн-менеджер паролей для Android">
+<meta property="og:description" content="Cryptarx — менеджер паролей и 2FA-кодов для Android без доступа в интернет и с открытым исходным кодом. Шифрование Argon2id и AES-256-GCM, автозаполнение, TOTP, биометрия, импорт из KeePass.">
+<meta property="og:image" content="https://brandmauer.github.io/cryptarx/img/og-icon.png?v=4">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Иконка Cryptarx">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cryptarx — офлайн-менеджер паролей для Android">
+<meta name="twitter:description" content="Cryptarx — менеджер паролей и 2FA-кодов для Android без доступа в интернет и с открытым исходным кодом. Шифрование Argon2id и AES-256-GCM, автозаполнение, TOTP, биометрия, импорт из KeePass.">
+<meta name="twitter:image" content="https://brandmauer.github.io/cryptarx/img/og-icon.png?v=4">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="site.css" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--bg2:#101210;--ink:#e3e6e3;--dim:#8b938b;--gold:#5aa63f;--gold2:#8cc872;--ind:#2a6a1f;--ind2:#3d7a2f;--s1:#141714;--s2:#1b251b;--s3:#1e211e;--ln:rgba(227,230,227,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0b0b}}
+:root[data-theme=dark]{--bg:#0b0b0b}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.02;letter-spacing:-.01em}
+a{color:inherit}
+#bar{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0;transform:scaleX(0);background:linear-gradient(90deg,var(--ind),var(--gold));z-index:50}
+#glow{position:fixed;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,166,63,.13),transparent);pointer-events:none;z-index:1;left:-999px;top:0}
+nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:calc(20px + env(safe-area-inset-top,0px)) 5vw 20px;z-index:40;background:linear-gradient(var(--bg),transparent)}
+nav b{display:flex;align-items:center;gap:10px;white-space:nowrap;font:800 24px Manrope,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.btn{display:inline-block;padding:14px 30px;border-radius:99px;background:linear-gradient(120deg,var(--gold2),var(--gold));color:#07140a;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 10px 40px rgba(90,166,63,.25);transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 50px rgba(90,166,63,.4)}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--ln);box-shadow:none;padding:10px 22px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+section{position:relative}
+.wrap{max-width:1180px;margin:auto;padding:0 5vw}
+/* hero */
+.hero{min-height:auto;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:4vw;padding:110px 5vw 30px;max-width:1300px;margin:auto;overflow:visible}
+.hero h1{font-size:clamp(50px,7.4vw,112px)}
+.hero h1 i{display:block;color:var(--gold2)}
+.hero p.l{max-width:30em;margin:22px 0 28px;color:var(--dim);font-size:19px}
+.hero .in{opacity:0;transform:translateY(30px);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .in:nth-child(2){animation-delay:.2s}.hero .in:nth-child(3){animation-delay:.4s}.hero .ph{animation:up 1.4s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.stage{position:relative;display:grid;place-items:center;height:700px}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.chip{position:absolute;padding:11px 18px;border-radius:16px;background:rgba(20,23,20,.72);backdrop-filter:blur(14px);border:1px solid var(--ln);font-weight:600;font-size:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);z-index:3;white-space:nowrap}
+.chip b{color:var(--gold2);font-weight:800}
+/* phone */
+.phone{position:relative;width:300px;border-radius:44px;padding:9px;background:linear-gradient(150deg,#363b36,#0b0d0b 40%,#262a26);box-shadow:0 60px 120px rgba(0,0,0,.7),0 0 0 1px #4a524a inset,0 0 90px rgba(90,166,63,.2);flex:none}
+.scr{position:relative;width:100%;aspect-ratio:1080/2340;border-radius:36px;overflow:hidden;background:#050605;color:#e3e6e3;font-size:11px;line-height:1.35}
+.scr:before{content:"";position:absolute;top:8px;left:50%;width:70px;height:18px;margin-left:-35px;border-radius:12px;background:#000;z-index:9}
+/* manifesto */
+.man{padding:9vh 5vw;max-width:1100px;margin:auto}
+.man p{font:500 clamp(34px,5.4vw,76px)/1.08 'Cormorant Garamond',serif}
+.man span{opacity:.16;transition:opacity .4s,color .4s}.man span.l{opacity:1}.man span.g.l{color:var(--gold2)}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:6vw;max-width:1180px;margin:auto;padding:0 5vw}
+.pin{position:sticky;top:0;height:100vh;display:grid;place-items:center}
+.step{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .6s}
+.step.on{opacity:1}
+.step h2{font-size:clamp(40px,5vw,70px);margin-bottom:22px}
+.step p{color:var(--dim);max-width:30em;margin-bottom:14px}
+.step ul{list-style:none;padding:0;margin-top:10px;max-width:32em}
+.step li{padding:13px 0;border-top:1px solid var(--ln);font-size:15.5px}.step li b{color:var(--gold2);font-weight:600}
+.hdots{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);display:flex;gap:4px;z-index:12}.hdots button{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer;position:relative}.hdots button:before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:99px;background:rgba(227,230,227,.28);transition:width .4s,margin .4s,background .4s}.hdots button.on:before{width:24px;margin-left:-12px;background:var(--gold)}.pin .phone{transition:transform .3s}
+/* AB */
+.abx{padding:8vh 5vw;background:linear-gradient(var(--bg),var(--bg2),var(--bg));text-align:center}
+.abx h2{font-size:clamp(40px,6vw,88px);max-width:14em;margin:0 auto 20px}
+.abx p.l{color:var(--dim);max-width:38em;margin:0 auto 34px}
+.wf{display:flex;align-items:center;gap:3px;height:190px;max-width:1080px;margin:auto;position:relative}
+.wf i{flex:1;border-radius:3px;background:rgba(227,230,227,.16);transition:background .3s}.wf i.in{background:linear-gradient(var(--gold2),var(--gold))}
+.wf .ph2{position:absolute;top:-8px;bottom:-8px;width:2px;background:#fff;box-shadow:0 0 18px 3px rgba(140,200,114,.8)}
+.wf .mk{position:absolute;top:-38px;font:600 24px 'Cormorant Garamond',serif;color:var(--gold2)}
+.wf .mk:after{content:"";position:absolute;left:50%;top:30px;height:230px;border-left:1px dashed rgba(90,166,63,.5)}
+.cnt{margin-top:40px;font:500 22px 'Cormorant Garamond',serif;color:var(--dim)}.cnt b{color:var(--gold2);font-size:34px;font-weight:600}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);max-width:1180px;margin:auto;padding:5vh 5vw;gap:24px}
+.facts div{border-left:1px solid var(--ln);padding-left:22px}
+.facts b{display:block;font:500 clamp(52px,6vw,92px)/1 'Cormorant Garamond',serif;color:var(--gold2)}
+.facts span{color:var(--dim);font-size:14.5px}
+.more{max-width:1180px;margin:auto;padding:3vh 5vw 6vh;display:grid;grid-template-columns:1fr 1fr;column-gap:6vw}
+.more h2{grid-column:1/-1;font-size:clamp(40px,5.4vw,78px);margin-bottom:3vh}
+.more div{padding:18px 0;border-top:1px solid var(--ln)}.more h3{font-size:30px;margin-bottom:8px}.more p{color:var(--dim);font-size:15.5px}
+.cta{text-align:center;padding:8vh 5vw 5vh;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(46px,8vw,120px);max-width:11em;margin:0 auto 24px}.cta p{color:var(--dim);margin-bottom:40px}
+footer{padding:30px 5vw 40px;color:#6b736b;font-size:13px;text-align:center;border-top:1px solid var(--ln)}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr;padding-top:110px;text-align:center}.hero p.l{margin-inline:auto}.stage{height:560px}.hero .phone{scale:.86}.hero{padding-top:92px}.chip{display:none}
+.story{grid-template-columns:1fr;gap:0}.pin{height:46vh;top:0;z-index:5;background:linear-gradient(var(--bg) 85%,transparent);place-items:start center;padding-top:64px}.pin .phone{transform:scale(.48);transform-origin:top center}
+.step{min-height:50vh;justify-content:flex-start;padding-top:3vh}.facts{gap:16px}.abx{padding:6vh 5vw}.man{padding:6vh 5vw}.cta{padding:6vh 5vw 4vh}
+.facts{grid-template-columns:1fr 1fr}.more{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.orb,.chip,.hero .in{animation:none!important;transition:none!important}.hero .in,.hero .ph{opacity:1;transform:none}}
+/* --- v2 --- */
+.nr{display:flex;align-items:center;gap:10px}
+.nr .btn.o{display:inline-flex;align-items:center;white-space:nowrap}
+.sb{width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:rgba(20,23,20,.5);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .3s,background .3s}
+.sb:hover{border-color:var(--gold);background:rgba(90,166,63,.12)}
+.sb svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sb .x{display:none}.sb.mut .w{display:none}.sb.mut .x{display:block}.sb.mut{color:var(--dim)}
+.hb{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.2s ease-in-out}.scr img.on{opacity:1}
+.hl{position:absolute;inset:9px;z-index:10;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}.hl.on{opacity:1;visibility:visible}
+.hs{position:absolute;pointer-events:auto;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border:0;border-radius:50%;background:transparent;cursor:help;outline:0}
+.hs:before{content:"";position:absolute;inset:-4px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(140,200,114,.30) 0,rgba(140,200,114,.20) 50%,rgba(140,200,114,.08) 78%,rgba(140,200,114,0) 100%);opacity:0;transform:scale(.55);will-change:transform,opacity}
+.hs:hover:before,.hs:focus-visible:before,.hs.pu:before{animation:pl 4s ease-in-out both}
+@keyframes pl{0%{opacity:0;transform:scale(.8)}35%{opacity:.85;transform:scale(1.05)}70%{opacity:.4;transform:scale(1.4)}100%{opacity:0;transform:scale(1.75)}}
+#tip{position:fixed;z-index:60;max-width:240px;padding:11px 14px;border-radius:14px;background:rgba(20,23,20,.94);backdrop-filter:blur(14px);border:1px solid var(--ln);box-shadow:0 20px 50px rgba(0,0,0,.6);font-size:13px;line-height:1.45;color:var(--dim);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .6s,transform .6s;left:0;top:0}
+#tip.on{opacity:1;transform:none}#tip b{display:block;color:var(--gold2);font-size:14px;margin-bottom:2px}
+.gal{padding:5vh 0 2vh;text-align:center}.gal h2{font-size:clamp(38px,5vw,66px);margin-bottom:10px}.gal p.l{color:var(--dim);margin:0 auto 12px;max-width:36em;padding:0 5vw}
+.gs{display:flex;justify-content:safe center;gap:28px;overflow-x:auto;scroll-snap-type:x proximity;padding:20px 5vw 26px;scrollbar-width:thin}
+.gs figure{flex:none;scroll-snap-align:center;width:240px}.gs .phone{width:240px;border-radius:38px;padding:8px}.gs .scr{border-radius:31px}.gs .hl{inset:8px}.gs figcaption{margin-top:14px;color:var(--dim);font-size:14px}
+.cta .soon{max-width:36em;margin:0 auto 30px}.cta .soon b{color:var(--gold2)}.cta .meta{margin:26px 0 0;font-size:14px}
+.btn svg{width:18px;height:18px;vertical-align:-3px;margin-right:9px}
+.btn.gp{opacity:.6;cursor:default}.btn.gp em{font:800 11px Manrope;font-style:normal;margin-left:10px;padding:3px 8px;border-radius:99px;background:rgba(90,166,63,.22);color:var(--gold2)}
+.sup,.ct{max-width:1180px;margin:auto;padding:6vh 5vw 3vh;text-align:center}
+.sup h2,.ct h2{font-size:clamp(40px,5.4vw,78px);margin-bottom:14px}.sup p.l,.ct p.l{color:var(--dim);max-width:38em;margin:0 auto 34px}
+.ways,.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
+.way,.cc{border:1px solid var(--ln);border-radius:22px;background:var(--s1);padding:26px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.way h3{font-size:30px}.way p{color:var(--dim);font-size:15.5px;flex:1}
+.qrb{background:#fff;padding:14px;border-radius:18px}.qrb img{display:block;width:222px;max-width:100%;height:auto;image-rendering:pixelated}
+.cc{text-decoration:none;gap:8px;transition:border-color .3s,transform .3s}.cc:hover{border-color:var(--gold);transform:translateY(-3px)}
+.cc svg{width:28px;fill:none;stroke:var(--gold2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.cc span{color:var(--dim);font-size:14px}.cc b{font-size:17px;word-break:break-all}
+footer a{color:var(--dim)}
+#dlcount{font-weight:400}
+.x2{margin-left:.3em}html{scroll-padding-top:76px}
+@media(max-width:860px){.ways,.cg{grid-template-columns:1fr}.hb{justify-content:center}.pin .hs{width:40px;height:40px;margin:-20px 0 0 -20px}.gs{gap:20px}.sup,.ct{padding:4vh 5vw 2vh}}
+@media(max-width:860px){.hero{overflow-x:clip}.cta{overflow-x:clip}}
+@media(max-width:700px){.x2{display:none}}
+@media(max-width:480px){nav{padding-left:4vw;padding-right:4vw}nav b{font-size:21px}.nr{gap:7px}.nr .btn.o{height:38px;padding:0 13px;font-size:13px}.sb{width:38px;height:38px}}
+@media(max-width:370px){nav b{display:none}}
+
+
+
+/* equal buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
+.hb .btn,.hb .btn.o{box-sizing:border-box;height:54px;width:330px;padding:0 16px;font-size:15px}
+.nr .btn,.nr .btn.o{box-sizing:border-box;height:42px;width:auto;padding:0 22px;font-size:14px}
+@media(max-width:480px){.hb{flex-direction:column;width:100%}.hb .btn,.hb .btn.o{width:100%;max-width:330px}.nr .btn,.nr .btn.o{height:38px;width:auto;min-width:0;padding:0 14px;font-size:13px}}
+@media(min-width:861px){.hero .hb .btn,.hero .hb .btn.o{width:262px}}
+.way .btn,.way .btn.o{box-sizing:border-box;height:54px;padding:0 24px;font-size:15px}
+.tt{max-width:560px;margin:44px auto 0;text-align:center}.tc{font:500 clamp(64px,12vw,128px)/1 'Cormorant Garamond',serif;color:var(--gold2);letter-spacing:.06em;font-variant-numeric:tabular-nums;text-shadow:0 0 60px rgba(90,166,63,.35)}.tb{height:4px;margin-top:28px;border-radius:99px;background:rgba(227,230,227,.12);overflow:hidden}.tb i{display:block;height:100%;transform-origin:0 50%;background:linear-gradient(90deg,var(--ind2),var(--gold))}
+@media(max-width:600px){nav .nsec{display:none!important}}
+</style>
+<style>nav b img{border-radius:7px}.step li,.step p{max-width:34em}.facts span{max-width:16em;display:block}.gs figure{width:240px}</style><style>
+.gs{flex-wrap:wrap;overflow:visible;justify-content:center;gap:34px 22px;max-width:1500px;margin:auto}
+.dev{max-width:1180px;margin:auto;padding:8vh 5vw 4vh}
+.dev h2,.fmts h2{font-size:clamp(38px,5vw,66px);margin-bottom:12px;text-align:center}
+.dev p.l,.fmts p.l{color:var(--dim);text-align:center;max-width:36em;margin:0 auto 4vh}
+.dg{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+#honest .dg h3{font-size:26px}
+.dg div{background:var(--s1);border:1px solid var(--ln);border-radius:22px;padding:26px 22px}
+.dg h3{font-size:30px;margin-bottom:10px;color:var(--gold2)}
+.dg p{color:var(--dim);font-size:15px}
+.fmts{max-width:1180px;margin:auto;padding:5vh 5vw 4vh}
+.fr{display:grid;grid-template-columns:280px 1fr;gap:28px;padding:18px 0;border-top:1px solid var(--ln)}
+.fr h3{font-size:28px}
+.fr p{color:var(--dim);font-size:15px;line-height:1.7;word-spacing:.12em}
+@media(max-width:900px){.dg{grid-template-columns:1fr 1fr}.fr{grid-template-columns:1fr;gap:8px}}
+@media(max-width:520px){.dg{grid-template-columns:1fr}}
+</style>
+</head><body>
+<div id="bar"></div><div id="glow"></div><div id="tip" role="tooltip"></div>
+<nav><b>CRYPTARX</b><div class="nr">
+<button id="snd" class="sb" type="button" aria-label="Выключить музыку" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+<a class="btn o nsec" href="#security">Безопасность</a><a class="btn" href="#dl">Скачать</a></div></nav>
+
+<header class="hero">
+<div>
+<h1 class="in">Все ваши пароли<i>под одним ключом.</i></h1>
+<p class="l in">Менеджер паролей и 2FA-кодов для Android, у которого нет доступа в интернет. Открытый исходный код, шифрование Argon2id и AES-256-GCM, автозаполнение, TOTP и биометрия.</p>
+<div class="in hb"><a class="btn" href="#dl">Скачать для Android</a><a class="btn o" href="#security">Безопасность</a></div>
+</div>
+<div class="stage">
+<div class="orb" data-p="-.12" style="width:380px;height:380px;background:#2a6a1f;opacity:.42;left:2%;top:8%"></div>
+<div class="orb" data-p=".1" style="width:280px;height:280px;background:#5aa63f;opacity:.24;right:0;bottom:6%"></div>
+<div class="phone ph" id="hp" data-p="-.06"></div>
+</div></header>
+
+<div class="man" id="man"><p>Менеджер паролей — это не просто список логинов. Это <b style="font-weight:inherit">ключ, который остаётся только у вас</b>: в телефоне, без сервера, без посредников и без права на ошибку.</p></div>
+
+<div class="story" id="story">
+<div class="pin"><div class="phone" id="sp"></div></div>
+<div>
+<div class="step on" data-s="a"><h2>Все записи — на одном экране</h2>
+<p>Логины, пароли, адреса сайтов и заметки лежат в одном списке. Находятся поиском за секунду, фильтруются по тегам, сортируются как вам удобно.</p>
+<ul><li><b>Избранное, теги и заметки</b> у каждой записи, цвет значка — на ваш вкус.</li><li><b>Поиск</b> по названию, логину, адресу и тегам.</li><li><b>Сортировка</b> по названию, последнему доступу, изменению или созданию.</li><li><b>Массовое удаление</b> и копия записи одним пунктом меню.</li></ul></div>
+<div class="step" data-s="b"><h2>Запись целиком: пароль, сайт, 2FA</h2>
+<p>Название, логин, пароль, адрес сайта, имя пакета приложения, секрет TOTP, теги и заметки — всё на одном экране. Пароль скрыт, пока вы не нажмёте на глаз.</p>
+<ul><li><b>Генератор паролей:</b> от 8 до 64 символов, любые классы знаков, без похожих Il1O0o.</li><li><b>Оценка надёжности</b> мастер-пароля при создании и смене.</li><li><b>Копирование</b> логина, пароля и кода в один тап — буфер очистится сам.</li><li><b>Дата создания и изменения</b> видны в самой записи.</li></ul></div>
+<div class="step" data-s="c"><h2>Коды 2FA — рядом с паролями</h2>
+<p>Приложение само генерирует одноразовые коды TOTP: отдельный аутентификатор не нужен. Откройте запись — и код уже на экране, с кольцом обратного отсчёта.</p>
+<ul><li><b>QR с камеры</b> или из картинки, ручной ввод секрета в Base32.</li><li><b>SHA-1, SHA-256, SHA-512</b>, 5–8 цифр, любой период, <b>Steam Guard</b>.</li><li><b>Импорт из Google Authenticator</b> и ссылок otpauth://.</li></ul></div>
+<div class="step" data-s="d"><h2>Ключ — только у вас</h2>
+<p>Хранилище шифруется на устройстве: из мастер-пароля Argon2id выводит 256-битный ключ, а AES-256-GCM защищает данные и проверяет их целостность. Забытый мастер-пароль восстановить нельзя — и это не баг, а гарантия.</p>
+<ul><li><b>Биометрия:</b> ключ хранится в Android Keystore и открывается только отпечатком или лицом.</li><li><b>Автоблокировка</b> от 15 секунд до 15 минут и при выключении экрана.</li><li><b>Защита экрана:</b> без скриншотов и превью в списке приложений.</li><li><b>Смена мастер-пароля</b> с перешифровкой всей базы.</li></ul></div>
+<div class="step" data-s="e"><h2>Автозаполнение в других приложениях</h2>
+<p>Cryptarx — сервис автозаполнения Android: подставляет логин и пароль в приложения и браузеры, предлагает записи по адресу сайта или имени пакета и сохраняет новые.</p>
+<ul><li><b>Подбор записи</b> по домену и пакету, выбор другой записи вручную.</li><li><b>Разблокировка</b> прямо из подсказки автозаполнения.</li><li><b>Буфер обмена</b> помечается как конфиденциальный и очищается через 10–60 секунд.</li></ul></div>
+<div class="step" data-s="f"><h2>Данные не покидают телефон</h2>
+<p>У приложения нет разрешения на доступ в интернет — оно физически не может ничего отправить. Исходный код открыт, так что в этом можно убедиться самому. Хранилище лежит в закрытой папке приложения, а запись на диск атомарная.</p>
+<ul><li><b>Несколько баз</b>: переключение, переименование, удаление.</li><li><b>Импорт и экспорт:</b> .bvlt, KeePass .kdbx, CSV и otpauth.</li><li><b>Свои резервные копии</b> — файлом, защищённым мастер-паролем.</li><li><b>Тёмная и светлая темы</b>, русский и английский интерфейс.</li></ul></div>
+</div></div>
+
+<section class="gal"><h2>Скриншоты интерфейса</h2><p class="l">Наведите курсор на точку или коснитесь её — расскажем, что за ней скрывается. Скриншоты сделаны в английской версии интерфейса.</p><div class="gs" id="gs"></div></section>
+
+<section class="dev" id="security"><h2>Безопасность — не обещание, а проверяемый факт</h2>
+<p class="l">Менеджеру паролей нельзя верить на слово. Поэтому у Cryptarx нет доступа в интернет, а исходный код открыт: каждое утверждение ниже вы можете проверить сами.</p>
+<div class="dg">
+<div><h3>Нет доступа в интернет</h3><p>В манифесте приложения нет разрешения INTERNET. Без него Android не даст программе открыть ни одного сетевого соединения: данные физически некуда уйти. Проверьте в настройках приложения или в манифесте.</p></div>
+<div><h3>Открытый исходный код</h3><p>Весь код — на GitHub: шифрование, хранилище, автозаполнение, импорт. Любой может прочитать, собрать приложение сам и убедиться, что внутри нет лишнего.</p></div>
+<div><h3>Шифрование по стандартам</h3><p>Argon2id (64 МиБ, 3 прохода) выводит 256-битный ключ из мастер-пароля, AES-256-GCM шифрует и проверяет целостность. Библиотека — Bouncy Castle, без самописной криптографии.</p></div>
+<div><h3>Никаких копий в облаке</h3><p>Автобэкап Android и перенос на другое устройство отключены: ни Google-диск, ни кабель не утащат базу. Резервная копия делается только вашими руками.</p></div>
+<div><h3>Ключи не лежат в памяти</h3><p>При блокировке ключи затираются нулями. Ключ биометрии хранится в Android Keystore, требует отпечатка или лица и сбрасывается при добавлении нового отпечатка.</p></div>
+<div><h3>Код под тестами</h3><p>Шифрование, хранилище, смена пароля, TOTP, автозаполнение и импорт покрыты модульными тестами; запись на диск атомарная, файл не повреждается при сбое.</p></div>
+</div>
+<div class="hb" style="justify-content:center;margin-top:44px"><a class="btn" href="https://github.com/brandmauer/cryptarx" target="_blank" rel="noopener">Исходный код на GitHub</a></div></section>
+
+<section class="dev" id="honest"><h2>Без слежки, без облака, без лишнего</h2>
+<p class="l">Cryptarx делает одно дело — хранит ваши пароли и коды — и делает его на устройстве.</p>
+<div class="dg">
+<div><h3>Без аккаунтов</h3><p>Ни регистрации, ни входа, ни синхронизации через чужие серверы: установили и работаете.</p></div>
+<div><h3>Без рекламы</h3><p>Ни баннеров, ни вставок, ни «акций» в интерфейсе.</p></div>
+<div><h3>Без трекинга и телеметрии</h3><p>Ни аналитики, ни отчётов об ошибках. Разработчик не знает ни о вас, ни о ваших записях.</p></div>
+<div><h3>Защита экрана</h3><p>По желанию — без скриншотов и превью в списке последних приложений.</p></div>
+<div><h3>Чистый буфер обмена</h3><p>Скопированный пароль помечается как конфиденциальный и стирается по таймеру.</p></div>
+<div><h3>Минимум разрешений</h3><p>Камера — только для QR-кодов, отпечаток — только для разблокировки.</p></div>
+</div></section>
+
+<section class="dev" id="devices"><h2>Переезд без боли: импорт и экспорт</h2>
+<p class="l">Забрать данные с собой или переехать из другого менеджера можно без ручного переписывания. Экспорт открыт для KeePass, KeePassXC и KeePassDX.</p>
+<div class="dg">
+<div><h3>Резервная копия .bvlt</h3><p>Собственный формат Cryptarx: тот же Argon2id и AES-256-GCM, защищён мастер-паролем.</p></div>
+<div><h3>KeePass .kdbx</h3><p>Импорт KeePass 2 и KeePassXC, в том числе с ключевым файлом. Экспорт — для KeePass, KeePassXC и KeePassDX.</p></div>
+<div><h3>Таблица CSV</h3><p>Импорт из KeePass, Bitwarden, Chrome и LastPass. Экспорт без шифрования — с предупреждением.</p></div>
+<div><h3>otpauth и Google Authenticator</h3><p>Коды TOTP из ссылок otpauth:// и из экспорта Google Authenticator, а также выгрузка в файл .txt.</p></div>
+</div></section>
+
+<section class="abx"><h2>Код, который живёт тридцать секунд</h2>
+<p class="l">Так выглядят коды TOTP в приложении: шесть цифр и обратный отсчёт. Ниже — честный код по стандарту RFC 6238 от демонстрационного секрета, а не картинка.</p>
+<div class="tt"><div class="tc" id="tc">000 000</div><div class="tb"><i id="tbar"></i></div></div>
+<div class="cnt">Новый код через <b id="tsec">30</b> с</div></section>
+
+<section class="facts">
+<div><b data-n="256">0</b><span>бит — длина ключа AES-256-GCM, которым шифруется база</span></div>
+<div><b data-n="64">0</b><span>МиБ памяти на каждый подбор ключа в Argon2id</span></div>
+<div><b data-n="0">0</b><span>запросов в интернет: у приложения нет такого разрешения</span></div>
+<div><b data-n="3" data-s="+">0</b><span>алгоритма TOTP — SHA-1, SHA-256, SHA-512 — и Steam Guard</span></div></section>
+
+<section class="fmts" id="formats"><h2>Форматы и параметры</h2>
+<p class="l">Что приложение читает и пишет, без сюрпризов.</p>
+<div class="fr"><h3>Хранилище</h3><p>.bvlt — Argon2id (64 МиБ, 3 прохода) + AES-256-GCM, запись атомарная</p></div>
+<div class="fr"><h3>Импорт</h3><p>.bvlt, .kdbx (KeePass 2, KeePassXC, ключевой файл), .csv (KeePass, KeePassXC, Bitwarden, Chrome, LastPass), .txt с otpauth:// и otpauth-migration://</p></div>
+<div class="fr"><h3>Экспорт</h3><p>.bvlt, .kdbx (KeePass, KeePassXC, KeePassDX), .csv (без шифрования), .txt с otpauth://</p></div>
+<div class="fr"><h3>Коды TOTP</h3><p>SHA-1, SHA-256, SHA-512 · 5–8 цифр · период 1–300 с · Steam Guard · QR с камеры или из изображения · секрет Base32 вручную</p></div>
+<div class="fr"><h3>Мастер-пароль</h3><p>от 8 символов, оценка надёжности при создании; смена с перешифровкой базы</p></div>
+<div class="fr"><h3>Автоблокировка и буфер</h3><p>блокировка через 15 с, 30 с, 1, 5, 15 мин или никогда · очистка буфера через 10, 20, 30, 60 с или никогда</p></div>
+</section>
+
+<section class="more"><h2>Всё, что нужно, и ничего лишнего</h2>
+<div><h3>Генератор паролей</h3><p>От 8 до 64 символов, строчные, прописные, цифры и символы, без похожих знаков Il1O0o. Случайность — SecureRandom.</p></div>
+<div><h3>Несколько баз</h3><p>Рабочая, личная, семейная: переключайтесь между базами, переименовывайте и удаляйте их, у каждой свой мастер-пароль.</p></div>
+<div><h3>Биометрия</h3><p>Ключ базы обёрнут ключом Android Keystore и открывается только после отпечатка или лица.</p></div>
+<div><h3>Избранное и теги</h3><p>Отметьте звёздочкой главное, раскладывайте записи по тегам и фильтруйте по ним в один тап.</p></div>
+<div><h3>Поиск и сортировка</h3><p>Поиск по названию, логину, адресу и тегам. Сортировка по названию, доступу, изменению и созданию.</p></div>
+<div><h3>Автозаполнение</h3><p>Подставляет логин и пароль в приложения и браузеры, предлагает запись по домену или пакету.</p></div>
+<div><h3>Выбор значка</h3><p>Цвет значка записи задаётся вручную: нужная запись находится глазами, а не чтением.</p></div>
+<div><h3>Копия и массовое удаление</h3><p>Дублируйте запись одним пунктом меню, выделяйте несколько записей и удаляйте сразу.</p></div>
+<div><h3>Смена мастер-пароля</h3><p>Вся база перешифровывается новым ключом; биометрию после этого включают заново.</p></div>
+<div><h3>Тема и язык</h3><p>Тёмная, светлая или как в системе; русский и английский интерфейс.</p></div>
+<div><h3>Защита экрана</h3><p>Скриншоты и превью в «Недавних» можно запретить одним переключателем.</p></div>
+<div><h3>Сканер QR</h3><p>Камера читает только QR-коды TOTP; можно выбрать картинку из галереи или ввести секрет вручную.</p></div></section>
+
+<section class="cta" id="dl"><div class="orb" data-p="-.1" style="width:520px;height:520px;background:#2a6a1f;opacity:.3;left:50%;top:10%;margin-left:-260px"></div>
+<h2 style="position:relative">Ваша цифровая безопасность — под вашим контролем</h2>
+<p class="soon" style="position:relative">Приложение можно скачать файлом прямо с сайта. Если вас смущают предупреждения Google Play защиты — перед установкой проверьте файл на <a href="https://www.virustotal.com/">Virustotal.com</a></p>
+<div class="hb" style="position:relative;justify-content:center">
+<a class="btn" id="apk" href="https://github.com/brandmauer/cryptarx/releases/latest/download/com.brandmauer.cryptarx.apk" download>Скачать с сайта</a>
+<a class="btn o" href="https://github.com/brandmauer/cryptarx" target="_blank" rel="noopener">Исходный код</a></div>
+<p class="meta" style="position:relative">Android 8.0 и новее · без доступа в интернет · открытый исходный код</p></section>
+
+<section class="sup" id="support"><h2>Поддержать разработчика</h2>
+<p class="l">Cryptarx делает человек, который любит удобные инструменты. Если приложение вам понравится, поддержать разработчика можно переводом — любым из способов ниже. Как минимум — расскажите о нём тем, кому тоже нужен надёжный менеджер паролей.</p>
+<div class="ways">
+<div class="way"><h3>Т-банк QR</h3><p>Откройте сканер в приложении своего банка и наведите камеру на код. Или по <a href="https://www.tbank-online.com/rm/r_lpTCegzrCf.vRDcAgTMMk/mOAgI9890">ссылке.</a></p>
+<div class="qrb"><img src="img/qr.png" width="111" height="111" alt="QR-код для перевода"></div></div>
+<div class="way"><h3>Сбербанк СБП</h3><p>Перевод по СБП. Откройте сканер в приложении своего банка и наведите камеру на код.</p>
+<div class="qrb"><img src="img/qr_sber.png" width="111" height="111" alt="QR-код для перевода"></div></div>
+<div class="way"><h3>Другой способ</h3><p>По номеру карты 2200701053037450 из любого банка. Удобнее иначе? Напишите в поддержку.</p>
+<a class="btn o" href="https://t.me/abplayerbot" target="_blank" rel="noopener">Написать в Telegram</a></div></div></section>
+
+<section class="ct" id="contacts"><h2>Контакты</h2>
+<p class="l">Вопросы, баги, идеи — пишите разработчику.</p>
+<div class="cg">
+<a class="cc" href="mailto:brandmauer@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span>Почта</span><b>brandmauer@gmail.com</b></a>
+<a class="cc" href="https://github.com/brandmauer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg><span>GitHub</span><b>github.com/brandmauer</b></a>
+<a class="cc" href="https://t.me/abplayerbot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg><span>Telegram-бот поддержки</span><b>t.me/abplayerbot</b></a></div></section>
+
+<footer>Cryptarx · менеджер паролей без интернета для Android · <a href="https://github.com/brandmauer/cryptarx" target="_blank" rel="noopener">GitHub</a> · Скачиваний: <span id="dlcount">0</span></footer>
+
+<audio id="bgm" src="audio/ambient.mp3" loop preload="auto"></audio>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* screens + hotspots: [x%, y%, title, text] */
+const SC={
+main:['Список записей',[[56,8.7,'Новая запись','Название, логин, пароль, адрес сайта, пакет приложения, TOTP, теги и заметки.'],[80,8.7,'Поиск','Ищет по названию, логину, адресу и тегам сразу по всем записям.'],[68,8.7,'Коды TOTP','Одноразовые коды двухфакторной защиты — на отдельном экране.'],[93,8.7,'Меню','Настройки, базы данных, импорт и экспорт, блокировка.'],[19,14.7,'Теги','Сколько записей в базе; ниже — фильтр по тегам.'],[68,21.5,'Метка TOTP','У записи с кодом двухфакторной защиты видна пометка totp.']]],
+edit:['Редактирование записи',[[88,33,'Скрыто по умолчанию','Пароль показывается только по нажатию на глаз.'],[88,55,'Секрет TOTP','Вставьте otpauth://, Base32 или отсканируйте QR: код появится в списке.'],[68,8.7,'Избранное','Звёздочка поднимает запись выше остальных.'],[80,8.7,'Сохранить','Запись шифруется и записывается в базу.'],[88,17,'Значок записи','Цвет значка задаётся вручную, чтобы запись находилась глазами.'],[50,48,'Пакет приложения','По имени пакета автозаполнение узнаёт нужное Android-приложение.']]],
+totp:['Коды TOTP',[[74,33.5,'Код на экране','Тап по записи показывает шестизначный код и кольцо обратного отсчёта.'],[92.8,8.7,'Копирование','Копирует код; буфер обмена очистится по таймеру.'],[90,90,'Новый код','Камера читает QR-коды, а картинку можно выбрать из галереи.'],[8.7,15,'Записи с кодами','Здесь только записи с TOTP; долгий тап открывает запись.']]],
+settings:['Настройки',[[89.8,34.7,'Автозаполнение','Включается один раз: Cryptarx подставляет логин и пароль в другие приложения.'],[89.8,56.5,'Биометрия','Ключ базы хранится в Android Keystore и открывается пальцем или лицом.'],[89.8,45.7,'Защита экрана','Без скриншотов и превью в списке последних приложений.'],[50,23,'Автоблокировка','От 15 секунд до 15 минут простоя, либо никогда.'],[50,28.4,'Очистка буфера','Скопированный пароль стирается через 10–60 секунд.'],[50,17.6,'Мастер-пароль','Смена перешифровывает всю базу новым ключом.']]],
+unlock:['Вход в базу',[[50,34.4,'Несколько баз','Название базы выбирает, какую открыть: рабочую, личную, семейную.'],[88.7,42,'Мастер-пароль','Из него Argon2id выводит 256-битный ключ шифрования.'],[50,56.9,'Биометрия','Вход по отпечатку или лицу, если включено в настройках.'],[50,27,'Только на устройстве','База лежит на телефоне и нигде больше.']]],
+locked:['Блокировка',[[50,44,'Хранилище закрыто','После автоблокировки данные в памяти недоступны.'],[50,53.6,'Открыть','Мастер-пароль или биометрия — и вы снова в базе.']]],
+about:['О приложении',[[50,35,'Без передачи данных','У приложения нет разрешения на доступ в интернет.'],[50,40,'Формат базы','Argon2id для ключа, AES-256-GCM для данных и проверки целостности.'],[50,46,'Лицензии','Roboto Condensed — SIL OFL 1.1, Bouncy Castle — MIT.']]]};
+const PD={
+main:'Список записей: поиск, теги, сортировка и метки TOTP.',
+edit:'Запись целиком: логин, пароль, сайт, пакет, секрет TOTP, теги и заметки.',
+totp:'Коды TOTP: шесть цифр и кольцо обратного отсчёта.',
+settings:'Настройки: автозаполнение, биометрия, автоблокировка и очистка буфера.',
+unlock:'Вход: выбор базы, мастер-пароль или биометрия.',
+locked:'Заблокированное хранилище: откройте паролем или биометрией.',
+about:'О приложении: данные никуда не передаются.'};
+function phone(el,keys){el.innerHTML=`<div class="scr">${keys.map((k,i)=>`<img src="img/sc.${k}.jpg" alt="${SC[k][0]}" data-k="${k}" ${i?'loading="lazy"':''} class="${i?'':'on'}">`).join('')}</div>`+keys.map((k,i)=>`<div class="hl ${i?'':'on'}" data-k="${k}">${SC[k][1].map(h=>`<button type="button" class="hs" style="left:${h[0]}%;top:${h[1]}%" data-h="${h[2]}" data-t="${h[3]}" aria-label="${h[2]}: ${h[3]}"></button>`).join('')}</div>`).join('')}
+function show(el,k){el.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k==k))}
+const HK=['main','edit','totp','settings','unlock','locked'];phone($('#hp'),HK);
+(function(){const hp=$('#hp');
+let i=0,T=[],th=false,ht=null;
+const at=(ms,f)=>T.push(setTimeout(f,ms)),clr=()=>{T.forEach(clearTimeout);T=[]};
+const pulse=b=>{b.classList.add('pu');setTimeout(()=>b.classList.remove('pu'),4000)};
+const busy=()=>th||!!hp.querySelector('.hs:hover');
+const FADE=2400,STEP=3800,SHOW=3000;
+function play(){clr();hideTip();const hs=[...hp.querySelectorAll('.hl.on .hs')].slice(0,3);
+hs.forEach((b,n)=>at(FADE+n*STEP,()=>{if(busy())return;pulse(b);showTip(b,1);at(SHOW,()=>{if(cur===b)hideTip()})}));
+at(FADE+hs.length*STEP,next)}
+function next(){if(busy()||document.hidden)return at(1000,next);go(i+1)}
+function go(n){i=(n+HK.length)%HK.length;show(hp,HK[i]);play()}
+let sx=null;hp.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+hp.addEventListener('touchend',e=>{if(sx!=null){const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(i+(dx<0?1:-1))}sx=null;th=true;clearTimeout(ht);ht=setTimeout(()=>th=false,3500)},{passive:true});
+setTimeout(play,0)})();
+phone($('#sp'),['main','edit','totp','unlock','settings','about']);
+$('#gs').innerHTML=[['main','Список записей'],['edit','Запись'],['totp','Коды TOTP'],['settings','Настройки'],['unlock','Вход'],['locked','Блокировка'],['about','О приложении']].map(a=>`<figure><div class="phone" data-g="${a[0]}"></div><figcaption>${a[1]}</figcaption></figure>`).join('');
+$$('[data-g]').forEach(e=>phone(e,[e.dataset.g]));
+/* tooltips */
+const tip=$('#tip'),hov=matchMedia('(hover:none)').matches;let cur=null;
+let lastSide=1,lastDx=0;
+function showTip(b,j){cur=b;tip.innerHTML=`<b>${b.dataset.h}</b>${b.dataset.t}`;tip.classList.add('on');const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=r.left+r.width/2-w/2,y=r.top-h-12;
+if(j){const m=innerWidth<=860,R=m?w*.25:w*.5,G=m?10:14,GR=m?16:40;lastSide=-lastSide;let dx,n=0;do{dx=(Math.random()*2-1)*R;n++}while(Math.abs(dx-lastDx)<R*.5&&n<8);lastDx=dx;const gap=G+Math.random()*GR;x+=dx;y=lastSide>0?r.top-h-gap:r.bottom+gap;if(y<8||y+h>innerHeight-8)y=lastSide>0?r.bottom+gap:r.top-h-gap}
+else if(y<8)y=r.bottom+12;
+tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x))+'px';tip.style.top=Math.max(8,Math.min(innerHeight-h-8,y))+'px'}
+function hideTip(){cur=null;tip.classList.remove('on')}
+document.addEventListener('pointerover',e=>{const b=e.target.closest('.hs');if(b&&e.pointerType=='mouse')showTip(b)});
+document.addEventListener('pointerout',e=>{if(e.target.closest('.hs')&&e.pointerType=='mouse')hideTip()});
+document.addEventListener('focusin',e=>{const b=e.target.closest('.hs');b?showTip(b):hideTip()});
+document.addEventListener('click',e=>{const b=e.target.closest('.hs');if(!b){if(hov&&e.target.closest('#gs .phone'))return;return hideTip()}(hov&&cur===b)?hideTip():showTip(b)});
+function pageTip(k,x,y,mid){cur=null;tip.innerHTML=`<b>${SC[k][0]}</b>${PD[k]}`;tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;let l,t;if(mid){l=x-w/2;t=y-h-22;if(t<8)t=y+22}else{l=x+16;t=y+18;if(l+w>innerWidth-8)l=x-w-16;if(t+h>innerHeight-8)t=y-h-14}tip.style.left=Math.max(8,Math.min(innerWidth-w-8,l))+'px';tip.style.top=Math.max(8,t)+'px'}
+const gsE=$('#gs');
+gsE.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.target.closest('.hs'))return;const p=e.target.closest('.phone');p?pageTip(p.dataset.g,e.clientX,e.clientY):hideTip()});
+gsE.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')hideTip()});
+gsE.addEventListener('click',e=>{if(!hov||e.target.closest('.hs'))return;const p=e.target.closest('.phone');if(p)pageTip(p.dataset.g,e.clientX,e.clientY,true)});
+addEventListener('scroll',hideTip,{passive:true});
+/* story */
+const sp=$('#sp'),SK={a:'main',b:'edit',c:'totp',d:'unlock',e:'settings',f:'about'};
+function setStep(k){show(sp,SK[k]);$$('.step').forEach(e=>e.classList.toggle('on',e.dataset.s==k))}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(e.target.dataset.s)}),{rootMargin:'-45% 0px -45% 0px'});
+$$('.step').forEach(e=>io.observe(e));
+/* manifesto words */
+const mp=$('#man p');mp.innerHTML=[...mp.childNodes].map(n=>n.nodeType==3?n.textContent.split(/(\s+)/).map(w=>w.trim()?`<span>${w}</span>`:w).join(''):`<b style="font-weight:inherit">${n.textContent.split(' ').map(w=>`<span class="g">${w}</span>`).join(' ')}</b>`).join('');
+const words=$$('#man span');
+/* totp demo: RFC 6238, SHA-1, 6 digits, 30 s, demo secret */
+(function(){const tc=$('#tc'),tb=$('#tbar'),ts=$('#tsec');
+const key=new TextEncoder().encode('Cryptarx-demo-secret');let ck=null,last=-1;
+const fmt=n=>{n=String(n).padStart(6,'0');return n.slice(0,3)+' '+n.slice(3)};
+async function code(c){try{if(!ck)ck=await crypto.subtle.importKey('raw',key,{name:'HMAC',hash:'SHA-1'},false,['sign']);
+const b=new ArrayBuffer(8),v=new DataView(b);v.setUint32(0,Math.floor(c/4294967296));v.setUint32(4,c>>>0);
+const h=new Uint8Array(await crypto.subtle.sign('HMAC',ck,b)),o=h[19]&15;
+return(((h[o]&127)<<24|h[o+1]<<16|h[o+2]<<8|h[o+3])%1000000)}catch(e){return Math.floor(Math.random()*1e6)}}
+function loop(){const t=Date.now()/1000,c=Math.floor(t/30),r=30-(t%30);
+ts.textContent=Math.ceil(r);tb.style.transform='scaleX('+(r/30)+')';
+if(c!==last){last=c;code(c).then(n=>{tc.textContent=fmt(n)})}requestAnimationFrame(loop)}
+loop()})();
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const n=+e.target.dataset.n,s=performance.now();(function f(t){const p=Math.min(1,(t-s)/1600);e.target.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(p>=1&&e.target.dataset.s||'');if(p<1)requestAnimationFrame(f)})(s)}),{threshold:.6});
+$$('[data-n]').forEach(e=>cio.observe(e));
+/* scroll: parallax, progress, words */
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let tick=0;
+function onScroll(){const vh=innerHeight;$('#bar').style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-vh)})`;
+if(!rm)$$('[data-p]').forEach(e=>{const r=e.parentElement.getBoundingClientRect();e.style.translate=`0 ${(r.top+r.height/2-vh/2)*+e.dataset.p}px`});
+const r=$('#man').getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh*.8-r.top)/(r.height+vh*.2)));
+words.forEach((w,i)=>w.classList.toggle('l',i/words.length<p*1.05))}
+addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;onScroll()})},{passive:true});onScroll();
+/* cursor glow */
+if(matchMedia('(pointer:fine)').matches&&!rm)addEventListener('pointermove',e=>{const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+/* pulses: hero/story — one dot at a time per screen; gallery — random dot on a random screenshot, never two at once on one screen */
+{
+const vis=h=>{const r=h.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
+const fire=x=>{if(x.classList.contains('pu'))return;x.classList.add('pu');setTimeout(()=>x.classList.remove('pu'),4000)};
+let lastG=null;
+let tk=0,tipDone=false;
+const autoTip=b=>{showTip(b,1);setTimeout(()=>{if(cur===b)hideTip()},2600)};
+setInterval(()=>{
+tk++;tipDone=false;
+$$('.hl.on').forEach(h=>{if(h.closest('#gs')||h.closest('#hp')||!vis(h))return;if(tk%4)return;const hs=[...h.querySelectorAll('.hs')];if(!hs.length)return;h._i=((h._i==null?-1:h._i)+1)%hs.length;const b=hs[h._i];fire(b);const ph=h.closest('.phone');if(!tipDone&&!(ph&&ph.querySelector('.hs:hover'))){tipDone=true;autoTip(b)}});
+let g=$$('#gs .hl').filter(h=>vis(h)&&!h.querySelector('.hs.pu'));if(g.length>1&&lastG)g=g.filter(h=>h!==lastG);
+if(g.length){const h=g[Math.random()*g.length|0],hs=[...h.querySelectorAll('.hs')];lastG=h;if(hs.length){const b=hs[Math.random()*hs.length|0];fire(b);if(tk%3==1&&!tipDone&&!$('#gs').matches(':hover')){tipDone=true;autoTip(b)}}}
+},1000)}
+/* ambient music: starts silent, rises very slowly */
+(function(){const au=$('#bgm'),sb=$('#snd'),TARGET=.1,RAMP=60000,TICK=400;let muted=false,prog=0,f=0,g=null,ok=false;
+try{muted=localStorage.getItem('cx-mute')=='1'}catch(e){}
+au.volume=.5;if(au.volume!==.5){try{const c=new(window.AudioContext||window.webkitAudioContext)();g=c.createGain();g.gain.value=0;c.createMediaElementSource(au).connect(g);g.connect(c.destination);g.ctx=c}catch(e){}}
+const setV=v=>{if(g)g.gain.value=v;else au.volume=Math.max(0,Math.min(1,v))};setV(0);
+function ui(){sb.classList.toggle('mut',muted);sb.setAttribute('aria-pressed',muted);sb.setAttribute('aria-label',muted?'Включить музыку':'Выключить музыку')}
+function start(){if(muted||!au.paused)return;if(g&&g.ctx.state=='suspended')g.ctx.resume();au.play().then(()=>{ok=true}).catch(()=>{})}
+setInterval(()=>{if(muted||au.paused)return;prog=Math.min(RAMP,prog+TICK);f=Math.min(1,f+TICK/2500);const p=prog/RAMP;setV(TARGET*p*p*f)},TICK);
+['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,start,{passive:true}));
+sb.addEventListener('click',e=>{e.stopPropagation();muted=!muted;try{localStorage.setItem('cx-mute',muted?'1':'0')}catch(x){}if(muted){au.pause();f=0}else start();ui()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(ok)start()});
+ui();start()})();
+</script>
+<script>
+/* Счётчик скачиваний APK: берём download_count из релизов GitHub (воркер не нужен) */
+(()=>{
+const START=0;     /* число, с которого начинаем */
+const BASELINE=0;   /* сколько скачиваний GitHub уже насчитал на момент запуска счётчика */
+const API='https://api.github.com/repos/brandmauer/cryptarx/releases?per_page=100';
+const out=document.getElementById('dlcount');
+if(!out)return;
+const show=n=>{out.textContent=(START+Math.max(0,n-BASELINE)).toLocaleString('ru-RU')};
+const total=rels=>rels.reduce((t,r)=>t+(r.assets||[]).filter(a=>a.name==='com.brandmauer.cryptarx.apk').reduce((x,a)=>x+a.download_count,0),0);
+try{const c=JSON.parse(localStorage.getItem('dlc')||'null');
+  if(c&&Date.now()-c.t<6e5){show(c.n);return}}catch(e){}
+fetch(API).then(r=>r.json()).then(d=>{
+  const n=total(d);show(n);
+  try{localStorage.setItem('dlc',JSON.stringify({t:Date.now(),n}))}catch(e){}
+}).catch(()=>{});
+})();
+</script>
+
+</body></html>
